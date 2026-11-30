@@ -65,6 +65,16 @@
       "schedules": [
         "recruitment-suite-issue-batch"
       ]
+    },
+    "shijing": {
+      "repo": "~/workspace/shijing",
+      "github": "luoz76070-art/shijing",
+      "public": false,
+      "lanes": {
+        "dir": ".codex-lanes",
+        "tokenService": "github-pat-shijing"
+      },
+      "schedules": []
     }
   }
 }
