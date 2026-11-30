@@ -39,3 +39,7 @@
 ### obsidian
 
 - [Obsidian 笔记库本地模式](projects/obsidian/obsidian-vault-local-mode.md) — 11-17 起：不建 GitHub，线1/线2 在库里直接改（workspace-write），我用本地 git 审查提交、不推送；遵守库里 AGENTS.md
+
+### shijing
+
+- [诗境项目](projects/shijing/shijing-project.md) — 私有库 luoz76070-art/shijing（11-30 建，历史改写过、末提交=线上源码）、本机 ~/workspace/shijing、CI（check 含 277 项测试+构建、check:privacy）；部署链 12-05 做，之前走手动热发布
