@@ -4,7 +4,7 @@
   "ccSwitchProxy": "127.0.0.1:15721",
   "gitProxy": "http://127.0.0.1:7897",
   "ccSwitchDb": "~/.cc-switch/cc-switch.db",
-  "wsModule": "~/.npm-global/lib/node_modules/openclaw/node_modules/@buape/carbon/node_modules/ws",
+  "wsModule": "~/.local/share/codex-ws/node_modules/ws",
   "projects": {
     "mobicodex": {
       "repo": "~/workspace/project",
