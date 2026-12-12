@@ -14,7 +14,7 @@
   - 由 `codex app-server daemon pid-update-loop` 守护，会自己升级（11-27 从 0.171.0 升到 0.172.0）。doctor 记录正在跑的版本，变了先跑 verify-desktop。脚本 `codex-run.cjs`，需要 ws 模块（路径在 `config.json`）。
 - **模型渠道**：Codex 通过本机 CC Switch 代理（127.0.0.1:15721）访问上游，用模型名前缀选渠道。
   - 不带前缀的模型走 CC Switch 当前选中的 provider；`ccs-<id>/<model>` 走指定渠道。
-  - 模型目录是 `~/.codex/cc-switch-model-catalog.json`。渠道清单和用量查法见 `memory/workflow/cc-switch-codex-channels.md`。
+  - 模型目录是 `~/.codex/cc-switch-model-catalog.json`。渠道清单和用量查法见 `~/workspace/hub-context/memory/workflow/cc-switch-codex-channels.md`。
 - **共用数据**：桌面端和 daemon 共用 `~/.codex/sessions`、`state_5.sqlite`、`session_index.jsonl`。
   - 读 state DB 用 `sh scripts/codex-threads.sh [条数] [标题关键字]`：它把 `state_5.sqlite` 连同 `-wal`、`-shm` 复制到临时目录再读。直接 `-readonly` 会因为 WAL 报 “unable to open database file”；`immutable=1` 能打开，但不读 WAL，看到的是旧数据（11-15 就因此误以为换模型没生效）。
 
@@ -28,7 +28,7 @@
 
 ## 3. 派活流程
 
-1. **选模型和推理强度**：见 `memory/workflow/codex-model-assignment.md`。
+1. **选模型和推理强度**：见 `~/workspace/hub-context/memory/workflow/codex-model-assignment.md`。
    - 派活前跑 `node scripts/doctor.cjs --project <项目>`。首次记录版本；桌面端、内置 CLI 或 daemon 版本变动时，会提醒先运行 `node scripts/verify-desktop.cjs --project <项目>`。验证发一轮“只回复 OK”（daemon 路线在 testCwd 新开线程，IPC 路线发给配置的测试线程），会消耗额度，不自动执行。
    - 12-12 起派 Codex 的活一律首选 `ccs-pro20x/gpt-6.3-astra`（写代码、改 bug、测试；疑难问题 Claude 和它一起，high/xhigh）；用户点名时 Claude 写。写文档用 deepseek-flash。
    - 审查一律 Claude 自己做。

@@ -4,7 +4,7 @@ Claude Code 跑在 Linux 主机上，通过 SSH 操作用户的 Mac。代码交�
 
 目标：**省 Claude 的 token，效果不打折。**
 
-这个私有库是这套流程的**唯一主副本**：脚本直接从这里运行，通用规则以这里的 `memory/workflow/` 为准。仓库里没有密钥：令牌都在 macOS 钥匙串里，脚本运行时才读。
+这个公开库是这套流程脚本和文档的**唯一主副本**：脚本直接从这里运行。通用规则和项目记忆不在本库，在用户的私有中枢仓库（Mac 上 `~/workspace/hub-context/memory/`），由 `linux/memory-sync.sh` 同步进会话。仓库里没有密钥：令牌在 macOS 钥匙串或 600 权限的文件里，脚本运行时才读。
 
 - 新会话从 `docs/handoff.md` 开始。
 - 最后更新：2026-11-26。
@@ -61,7 +61,7 @@ node scripts/doctor.cjs --session <会话 ID> --dir <会话的项目目录>   # 
 - 公开仓库提交前扫个人信息和真实渠道名。
 - 渠道由用户选，不开自动切换；不改 Codex 默认模型；不读 CC Switch 里的密钥。
 
-**用户定的运行规则**（细则在 `memory/workflow/`）
+**用户定的运行规则**（细则在私有中枢仓库的 `~/workspace/hub-context/memory/workflow/`）
 - **预算**：Claude 的用量每周上限 380 美元，按本机 CC Desk 的 7 天窗口算（客户端“每周额度·本周期”的口径，只算这台 Mac）。到了就停，等窗口重置。不留缓冲，但开新活前先估算，做完会超上限的就不开，免得做到一半撞线。
 - **谁来写**（11-28）：尽量都派 Codex（写代码、改 bug），Claude 写说明、审查、合并、发版；很小的改动和 Codex 碰不到的事由 Claude 做。11-19 那条“花到 250 美元才派 Codex”已取消。
 - **分工**（12-12 起）：派 Codex 的活一律首选 `ccs-pro20x/gpt-6.3-astra`（写代码、改 bug、测试）；疑难、架构、大重构由 Claude 和它一起；用户点名时由 Claude 写；审查只由 Claude 做；写文档派国模 flash。
@@ -112,9 +112,6 @@ docs/lessons.md           踩过的坑、实测记录
 scripts/                  doctor、派活和换渠道脚本、schedule-target
 lanes/                    工作线工具（路径按自身位置推算）和 install.sh
 templates/project/CLAUDE.md  Mac 上项目目录 CLAUDE.md 的模板（入口规则）
-linux/memory-sync.sh      会话记忆 ↔ 本库同步（在 Linux 上跑）
-memory/MEMORY.md          记忆索引行（导入时用）
-memory/workflow/          通用规则（主副本）
-memory/projects/<项目>/   项目规则和进度快照
+linux/memory-sync.sh      会话记忆 ↔ 私有中枢仓库的 memory/ 同步（在 Linux 上跑）
 schedules/                定时任务模板
 ```

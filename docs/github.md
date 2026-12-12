@@ -1,6 +1,6 @@
 # 接管 GitHub
 
-下面是通用步骤。项目专属的做法（测试前置步骤、发版标签、版本号位置）写在 `memory/projects/<项目>/`。
+下面是通用步骤。项目专属的做法（测试前置步骤、发版标签、版本号位置）写在 `~/workspace/hub-context/memory/projects/<项目>/`。
 
 ## 1. 凭据和网络
 
@@ -69,4 +69,4 @@ git push origin --delete codex/<任务>          # 确认之后才删远端分�
 - 发版方式（推什么标签、跑哪个 CI、版本号改哪几处）写在项目记忆里。
 - 发版后核对产物（APK 大小和哈希、下载清单），再写发布记录。
 - 改 `.github/workflows` 只由 Claude 做，Codex 的令牌没有这个权限。
-- 项目自己的发版细节（更新服务器、网关升级）在 `memory/projects/<项目>/` 里。
+- 项目自己的发版细节（更新服务器、网关升级）在 `~/workspace/hub-context/memory/projects/<项目>/` 里。

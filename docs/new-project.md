@@ -2,7 +2,7 @@
 
 **默认和 MobiCodex 完全一致（用户 2026-11-15 定），不用再问**：
 - 用最高一级：Codex 在两条工作线里自己提交、推 `codex/*`、开 PR；Claude 审查、合并 main、改 CI。下面第 2 节全做。
-- 发版由 Claude 做，触发条件不变：用户明确说“发”。具体怎么发（标签、CI、上传到哪）在接入时弄清楚，写进 `memory/projects/<项目>/`。
+- 发版由 Claude 做，触发条件不变：用户明确说“发”。具体怎么发（标签、CI、上传到哪）在接入时弄清楚，写进 `~/workspace/hub-context/memory/projects/<项目>/`。
 - 公开还是私有用 `gh repo view <owner>/<repo> --json visibility` 查，公开的要做隐私扫描。
 - 唯一要用户动手的是建令牌（第 2 节第 1 步）。桌面端 26.1117 起不用再建 Codex 线程（第 2 节第 3 步）。
 
@@ -33,7 +33,7 @@
 4. **写进 `config.json`**：在 `projects` 里加一项（repo、github、public、lanes.dir、lanes.tokenService、schedules；IPC 路线才要 lanes.threads）。
 5. **自检**：`node scripts/doctor.cjs --project <项目>`。
    - 入口规则：把 `templates/project/CLAUDE.md` 复制到 Mac 上这个项目的会话目录，命名 `CLAUDE.md`（公开仓库里要加进 `.git/info/exclude`，别提交）。不要写到 Linux 主机的 `~/.claude/`。
-6. **项目记忆**：复制 `templates/project/project-memory.md` 到 `memory/projects/<项目>/<项目>-project.md`，填好发版方式、测试命令、要不要扫隐私、目录结构，在 `memory/MEMORY.md` 的项目一节加索引行，推回本库。
+6. **项目记忆**：复制 `templates/project/project-memory.md` 到 `~/workspace/hub-context/memory/projects/<项目>/<项目>-project.md`，填好发版方式、测试命令、要不要扫隐私、目录结构，在 `~/workspace/hub-context/memory/MEMORY.md` 的项目一节加索引行，推回本库。
    - 要 issue 批量处理：按 `docs/issue-batch.md` 的“新项目接入”做（模板 `templates/project/issue-batch.json`、`ISSUE-BATCH.md`、`ISSUE_TEMPLATE/`，标签用 `scripts/setup-issue-labels.sh`）。一个项目一个专属任务，不和别的项目合用。
 
 ## 3. 依赖安装

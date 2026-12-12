@@ -45,10 +45,10 @@ bash ./memory-sync.sh <你的 SSH 配置> <你的记忆目录> pull <项目>    
 ```
 
 - `<你的 SSH 配置>` 和 `<你的记忆目录>` 都在系统提示里。
-- 不带项目只拷 `memory/workflow/`（通用规则）；带项目再加 `memory/projects/<项目>/`。都会在 MEMORY.md 里补上对应的索引行。
+- 记忆在 Mac 上的私有中枢仓库 `~/workspace/hub-context/memory/`，不在本库。不带项目只拷 `memory/workflow/`（通用规则）；带项目再加 `memory/projects/<项目>/`。都会在 MEMORY.md 里补上对应的索引行。
 - 项目记忆是那个项目自己的进度和规则，别的项目用不上，还会误导。会话不是在做那个项目时不要导入。
 - 本地已有、内容不同的文件不会被覆盖（加 `FORCE=1` 才覆盖）。
-- 以后改了通用规则（`memory/workflow/` 里的），用 `push` 推回 Mac，再在 Mac 上提交推送本库。项目进度可以只留在会话记忆里，阶段性推回。
+- 以后改了通用规则（`memory/workflow/` 里的），用 `push` 推回 Mac，再在 Mac 上提交推送中枢仓库（`cd ~/workspace/hub-context && git add -A && git commit && git push`）。项目进度可以只留在会话记忆里，阶段性推回。
 
 导入后（以及以后修改通用记忆后），在 Linux 上核对文件内容和 MEMORY.md 索引：
 
@@ -82,7 +82,7 @@ python3 scripts/schedule-target.py <任务名> <你的会话 ID>  # 改指向（
 ## 6. 交接
 
 原来的会话如果还在，交接前让它：
-1. 把进度写进项目记忆，用 `memory-sync.sh push` 推回本库并提交。
+1. 把进度写进项目记忆，用 `memory-sync.sh push` 推回中枢仓库并提交。
 2. 停止派活，不要两个会话同时往同一条工作线派任务。
 
 新会话接手后，先查 `git ls-remote origin` 和工作线状态，不要重复派活或重复推送。

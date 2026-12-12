@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Sync workflow memories between a Claude Code session's memory dir (Linux host) and the backup repo (Mac).
-# Runs on the Linux host. The repo on the Mac is the master for memory/workflow/.
+# Sync workflow memories between a Claude Code session's memory dir (Linux host) and the user's private
+# hub-context repo on the Mac (~/workspace/hub-context/memory). Runs on the Linux host.
+# The Mac repo is the master for memory/workflow/. Memories are not kept in this public repo.
 #
 # usage: memory-sync.sh <ssh-config> <memory-dir> diff|check|pull|push [project]
 #   diff   list content/index differences; exit 0 if equal, 3 if different
@@ -12,7 +13,7 @@
 set -euo pipefail
 [ $# -ge 3 ] || { sed -n 2,11p "$0"; exit 2; }
 conf=$1; mem=${2%/}; mode=$3; project=${4:-}
-remote=workspace/claude-codex-workflow/memory
+remote=workspace/hub-context/memory
 [ -d "$mem" ] || { echo "no memory dir: $mem" >&2; exit 2; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
@@ -118,6 +119,6 @@ case "$mode" in
         scp -q -F "$conf" "$mem/$n" "device:$dest/$n"; echo "pushed: $n"
       fi
     done
-    echo "now commit and push on the Mac: cd ~/workspace/claude-codex-workflow && git add -A && git commit && git push" ;;
+    echo "now commit and push on the Mac: cd ~/workspace/hub-context && git add -A && git commit && git push" ;;
   *) echo "mode must be diff, check, pull or push" >&2; exit 2 ;;
 esac
