@@ -7,7 +7,7 @@
 - [Codex 模型分配](workflow/codex-model-assignment.md) — 12-12 起：派 Codex 的活一律首选 ccs-pro20x/gpt-6.3-astra（写代码、改 bug、测试、疑难都用它）；点名让我改时我来写
 - [Codex 派活流程](workflow/codex-delegation-workflow.md) — 目标是省我的 token、效果不打折：默认走 daemon 路线 codex-run.cjs、每个任务新开线程（桌面端 26.1117 起没有 IPC，#11）、权限限项目目录不弹审批、任务说明要精确、执行过程不读、改动我自己审；私有库 claude-codex-workflow 是唯一主副本（脚本从那跑、doctor 自检）
 - [工作流在 mini 上跑](workflow/workflow-runs-on-mini.md) — 12-12 起派活/开发线/合并都在 Mac mini（ssh macmini 'zsh -ls'）；Air 的 Codex 脱离工作流；mini 模型名 pro20x/gpt-6.3-astra（不带 ccs-）、无 CC Switch；令牌在 ~/.config/codex-lanes/（600）
-- [Codex 最多 2 个线程](workflow/codex-max-two-threads.md) — 用户 12-12 定：同时最多开 2 个会话线程，第 3 个会 429（看着像没额度）；verify-desktop、codex exec 测试都算；遇 429 先数线程，别再开新线程测
+- [Codex 最多 2 个线程](workflow/codex-max-two-threads.md) — magpie 本地按会话号限 2 个，第 3 个立即 429（x-magpie-session、不进调用记录，不是没额度）；会话停用后约 10–15 分钟才释放，重启 daemon 没用；等或复用旧线程
 - [Codex 429 时让用户选渠道](workflow/codex-quota-fallback.md) — 11-14 晚起不再自动接手：通知用户、列出其他渠道（代码类“我自己做”排第一），等他选；在原线程里换（comp_hash 对齐后可原地换，channel-options 脚本列选项）；429 识别方法
 - [CC Switch 的 Codex 渠道](workflow/cc-switch-codex-channels.md) — 4 个渠道和模型前缀、pro20x 7 天限额与 reset_at、只读查用量的方法
 - [每周用量上限 380 美元](workflow/weekly-budget-cap.md) — 本机 CC Desk 7 天窗口用到 380 美元就停（客户端“每周额度·本周期”口径，只算本机设备），不留缓冲；做完会超的工作不开

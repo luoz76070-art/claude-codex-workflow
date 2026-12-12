@@ -38,6 +38,7 @@ let quotaReported = false;
 function reportQuota(raw) {
   if (quotaReported || !QUOTA.test(raw)) return;
   quotaReported = true;
+  console.log(`HINT_429: on the Mac mini an immediate 429 usually means magpie's local limit of 2 sessions (log shows x-magpie-session, nothing in magpie's call records), not quota: wait 10-15 min and rerun on the SAME thread, or reuse a recent thread; restarting the daemon does not help.`);
   console.log(`QUOTA_EXHAUSTED: this channel is out of quota (429). Ask the user which channel to continue on (codex-channel-options.cjs ${threadId}), then rerun on the SAME thread: job.threadId=${threadId}, model=<chosen>.`);
 }
 
