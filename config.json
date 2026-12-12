@@ -1,9 +1,9 @@
 {
-  "说明": "Claude 控制 Codex 工作流的本机配置。~ 由脚本展开成 Mac 的家目录。新项目加在 projects 里，见 docs/new-project.md。",
+  "说明": "Claude 控制 Codex 工作流的本机配置。~ 由脚本展开成 Mac 的家目录。新项目加在 projects 里，见 docs/new-project.md。 2026-12-12 起工作流在 Mac mini 上跑：mini 用 Clash TUN，不设 gitProxy；没有 CC Switch，ccSwitchProxy/ccSwitchDb 为 null。",
   "codexHome": "~/.codex",
-  "ccSwitchProxy": "127.0.0.1:15721",
-  "gitProxy": "http://127.0.0.1:7897",
-  "ccSwitchDb": "~/.cc-switch/cc-switch.db",
+  "ccSwitchProxy": null,
+  "gitProxy": null,
+  "ccSwitchDb": null,
   "wsModule": "~/.local/share/codex-ws/node_modules/ws",
   "projects": {
     "mobicodex": {

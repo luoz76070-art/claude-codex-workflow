@@ -17,8 +17,18 @@ function findRollout(home, id) {
   return null;
 }
 
+// Writable roots granted globally in config.toml ([sandbox_workspace_write] writable_roots) are on purpose, not
+// left over from an earlier turn; the Mac mini grants RTK's data folder this way.
+function configWritableRoots(home) {
+  let toml = "";
+  try { toml = fs.readFileSync(path.join(home, "config.toml"), "utf8"); } catch { return []; }
+  const section = toml.split(/^\[/m).find(s => s.startsWith("sandbox_workspace_write]"));
+  const m = section && section.match(/^writable_roots\s*=\s*\[([^\]]*)\]/m);
+  return m ? [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(x => x[1]) : [];
+}
+
 // Only accept the requested turn, never a previous successful smoke check.
-function verifyTurnContext(text, turnId, cwd) {
+function verifyTurnContext(text, turnId, cwd, allowedRoots = []) {
   const contexts = [];
   let completed = false;
   for (const line of text.split("\n")) {
@@ -48,7 +58,7 @@ function verifyTurnContext(text, turnId, cwd) {
         .map(e => e?.path?.type === "path" ? e.path.path : `特殊路径 ${JSON.stringify(e?.path)}`);
     }
     const viz = require("node:path").join(require("node:os").homedir(), ".codex", "visualizations") + "/";
-    const unexpected = roots.filter(r => typeof r !== "string" || (r !== cwd && !r.startsWith(viz)));
+    const unexpected = roots.filter(r => typeof r !== "string" || (r !== cwd && !r.startsWith(viz) && !allowedRoots.includes(r)));
     if (unexpected.length) throw new Error(`可写目录超出预期：${unexpected.join("、")}。线程以前授权过的目录会一直保留，请换一个干净的新线程`);
     if (sp.exclude_tmpdir_env_var !== true || sp.exclude_slash_tmp !== true) throw new Error("临时目录仍可写，要求可写目录只有 cwd");
     if (ctx.approval_policy !== "never") throw new Error(`approval_policy 应为 never，实际为 ${ctx.approval_policy || "缺失"}`);
@@ -56,4 +66,4 @@ function verifyTurnContext(text, turnId, cwd) {
   return contexts.at(-1);
 }
 
-module.exports = { findRollout, verifyTurnContext };
+module.exports = { findRollout, verifyTurnContext, configWritableRoots };

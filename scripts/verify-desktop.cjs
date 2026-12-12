@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { findRollout, verifyTurnContext } = require("./lib/desktop-rollout.cjs");
+const { findRollout, verifyTurnContext, configWritableRoots } = require("./lib/desktop-rollout.cjs");
 const { readVersions, readState, writeState, verifiedVersion, sameVersion } = require("./lib/desktop-state.cjs");
 const { listening } = require("./lib/socket-probe.cjs");
 
@@ -58,7 +58,7 @@ async function main() {
     if (!file) throw new Error(`找不到新线程 ${newThread} 的 rollout`);
     const after = fs.readFileSync(file);
     if (after.length <= offset) throw new Error("rollout 没有新增本轮记录");
-    verifyTurnContext(after.subarray(offset).toString("utf8"), turnId, testCwd);
+    verifyTurnContext(after.subarray(offset).toString("utf8"), turnId, testCwd, configWritableRoots(home));
     const current = readVersions();
     if (!sameVersion(version, current)) throw new Error("验证期间桌面端或 daemon 版本发生变化，请重跑");
     writeState(verifiedVersion(readState(), version));
