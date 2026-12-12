@@ -1,0 +1,9 @@
+#!/bin/sh
+# Print this repo's lane PAT. Login keychain first; then ~/.config/codex-lanes/<service> (mode 600),
+# for Macs driven over ssh, where the login keychain can't be read (the Mac mini).
+L=$(cd "$(dirname "$0")/.." && pwd)
+S=$(cat "$L/token-service" 2>/dev/null) || exit 1
+security find-generic-password -a codex -s "$S" -w 2>/dev/null && exit 0
+f="$HOME/.config/codex-lanes/$S"
+[ -f "$f" ] && [ "$(stat -f %Lp "$f")" = 600 ] || exit 1
+tr -d '\n' < "$f"; echo

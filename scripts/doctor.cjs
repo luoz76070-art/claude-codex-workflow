@@ -145,8 +145,12 @@ const tcp = (host, port) => new Promise(resolve => {
   const threads = lanes?.threads || project?.threads || {};
   if (lanes) {
     const kc = run("security", ["find-generic-password", "-a", "codex", "-s", lanes.tokenService]);
+    const tokenFile = path.join(os.homedir(), ".config", "codex-lanes", lanes.tokenService);
+    const fileMode = fs.existsSync(tokenFile) ? (fs.statSync(tokenFile).mode & 0o777) : null;
     if (kc.status === 0) ok(`钥匙串里有 Codex 用的令牌 ${lanes.tokenService}（没有读取内容）`);
-    else bad(`钥匙串里没有 ${lanes.tokenService}`, "请用户建细粒度令牌后存入钥匙串，见 docs/new-project.md");
+    else if (fileMode === 0o600) ok(`令牌文件 ~/.config/codex-lanes/${lanes.tokenService}（600，没有读取内容；ssh 下读不到钥匙串时用）`);
+    else if (fileMode !== null) bad(`令牌文件 ~/.config/codex-lanes/${lanes.tokenService} 权限是 ${fileMode.toString(8)}，要 600`, "chmod 600 这个文件");
+    else bad(`钥匙串和 ~/.config/codex-lanes/ 里都没有 ${lanes.tokenService}`, "请用户建细粒度令牌后存入钥匙串，见 docs/new-project.md");
   }
 
   section("Codex");
@@ -164,8 +168,9 @@ const tcp = (host, port) => new Promise(resolve => {
   if (fs.existsSync(cfgToml)) {
     const top = fs.readFileSync(cfgToml, "utf8").split(/\n\[/)[0];
     const m = top.match(/^model\s*=\s*"([^"]+)"/m), e = top.match(/^model_reasoning_effort\s*=\s*"([^"]+)"/m);
-    const want = "ccs-pro20x/gpt-6.3-astra"; // 用户 2026-12-12 定
-    if (m && m[1] === want) ok(`默认模型 ${m[1]} ${e ? e[1] : ""}`);
+    // 用户 2026-12-12 定 6.3 astra。mini 直连 magpie 用 pro20x/…；经 CC Switch（Air 上的代理）才带 ccs- 前缀。
+    const wants = ["pro20x/gpt-6.3-astra", "ccs-pro20x/gpt-6.3-astra"], want = wants.join(" 或 ");
+    if (m && wants.includes(m[1])) ok(`默认模型 ${m[1]} ${e ? e[1] : ""}`);
     else warn(`默认模型是 ${m ? m[1] : "?"} ${e ? e[1] : ""}，规则要求 ${want}（用户 11-19 定）`, "pro20x 没有 429 时，把 config.toml 顶层 model 改成规则里的值");
   } else bad("没有 ~/.codex/config.toml");
   const threadIds = [...Object.values(threads), ...(project?.testThread ? [project.testThread] : [])];
@@ -206,8 +211,11 @@ const tcp = (host, port) => new Promise(resolve => {
   if (fs.existsSync(path.join(expand(cfg.wsModule), "package.json"))) ok("ws 模块在（codex-run.cjs 用）"); else bad("找不到 ws 模块", "派活主路线 codex-run.cjs 要用，改 config.json 的 wsModule");
 
   section("渠道");
-  const [host, port] = cfg.ccSwitchProxy.split(":");
-  if (await tcp(host, port)) ok(`CC Switch 代理 ${cfg.ccSwitchProxy} 在监听`); else bad(`CC Switch 代理 ${cfg.ccSwitchProxy} 没响应`, "确认 CC Switch 在运行");
+  if (!cfg.ccSwitchProxy) ok("本机不用 CC Switch（mini 直连 magpie）；pro20x 报 429 时问用户怎么办");
+  else {
+    const [host, port] = cfg.ccSwitchProxy.split(":");
+    if (await tcp(host, port)) ok(`CC Switch 代理 ${cfg.ccSwitchProxy} 在监听`); else bad(`CC Switch 代理 ${cfg.ccSwitchProxy} 没响应`, "确认 CC Switch 在运行");
+  }
   const al = run("python3", [path.join(__dirname, "align-catalog-comp-hash.py"), "--check"]);
   if (al.status === 0) ok("模型目录的 comp_hash 已对齐（可以原地换渠道）");
   else warn("模型目录的 comp_hash 没对齐", "python3 scripts/align-catalog-comp-hash.py（会先备份）");
