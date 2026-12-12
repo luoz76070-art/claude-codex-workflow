@@ -9,7 +9,7 @@ metadata:
 ---
 
 **11-28 用户：** “现在尽量都用codex，不要等250刀后再说”（同时说博客的 Codex 令牌已经配好）。
-- 写代码、改 bug、批量修改都派 Codex，模型按 [[codex-model-assignment]]（`ccs-pro20x/gpt-6.2-sol`；疑难问题 `ccs-pro20x/gpt-6.2-astra` 和我一起）。
+- 写代码、改 bug、批量修改都派 Codex，模型按 [[codex-model-assignment]]（12-12 起一律 `ccs-pro20x/gpt-6.3-astra`，疑难问题我和它一起）。
 - 我做：写任务说明，审查（diff、测试、模拟器核对），合并，改 CI，隐私扫描，发版，动服务器。
 - 仍由我直接做的：写说明加审查比直接改还贵的很小改动；用户点名“你来改”的；Codex 碰不到的事（服务器、钥匙串、`.github/workflows`、沙箱外的操作）。
 - 380 美元的硬上限照旧，见 [[weekly-budget-cap]]。pro20x 的两个模型共用一个 7 天额度，429 时按 [[codex-quota-fallback]] 找用户选渠道。

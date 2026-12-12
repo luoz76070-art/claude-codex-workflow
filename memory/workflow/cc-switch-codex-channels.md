@@ -12,7 +12,7 @@ Mac 上的 Codex 通过本机 CC Switch 代理（config.toml 里的 provider `cu
 
 | 渠道（CC Switch 名称） | 模型名前缀 | 能用的模型 |
 |---|---|---|
-| 自用pro20x | `ccs-pro20x/` | gpt-6.2-sol、gpt-6.2-astra（11-19 目录里已有，强度到 max）、gpt-6-astra、gpt-6.1-sol、gpt-6.1-terra、gpt-6/5.6-luna、gpt-5.6-sol、图片 gpt-image-2.5-* |
+| 自用pro20x | `ccs-pro20x/` | **gpt-6.3-astra（12-12 起首选，强度到 max）**、gpt-6.2-sol、gpt-6.2-astra（11-19 目录里已有，强度到 max）、gpt-6-astra、gpt-6.1-sol、gpt-6.1-terra、gpt-6/5.6-luna、gpt-5.6-sol、图片 gpt-image-2.5-* |
 | 秋API（当前渠道） | 不带前缀 | gpt-6.1-sol（目录里不带前缀的 gpt-6-astra/6-sol/6.1-terra 也走当前渠道） |
 | zyz中转 | `ccs-zyz/` | gpt-6.1-sol |
 | 国模 | `ccs-p84e12b/` | deepseek-v4.1-flash、deepseek-v4-pro、glm-5.2/5.3/5.3-flash、kimi-k3/k3.1-pro、qwen3.8-max |
