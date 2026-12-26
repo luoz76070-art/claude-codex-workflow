@@ -64,7 +64,7 @@ node scripts/doctor.cjs --session <会话 ID> --dir <会话的项目目录>   # 
 **用户定的运行规则**（细则在私有中枢仓库的 `~/workspace/hub-context/memory/workflow/`）
 - **预算**：Claude 的用量每周上限 380 美元，按本机 CC Desk 的 7 天窗口算（客户端“每周额度·本周期”的口径，只算这台 Mac）。到了就停，等窗口重置。不留缓冲，但开新活前先估算，做完会超上限的就不开，免得做到一半撞线。
 - **谁来写**（11-28）：尽量都派 Codex（写代码、改 bug），Claude 写说明、审查、合并、发版；很小的改动和 Codex 碰不到的事由 Claude 做。11-19 那条“花到 250 美元才派 Codex”已取消。
-- **分工**（12-26 起）：派 Codex 的活一律用 `ccs-pro20x/gpt-6.3-astra`（写代码、改 bug、测试）；疑难、架构、大重构由 Claude 和它一起；用户点名时由 Claude 写；审查只由 Claude 做；写文档派国模 flash。
+- **分工**：派 Codex 的活一律用 `config.json` 里 `defaultModel` 那个模型（写代码、改 bug、测试）；疑难、架构、大重构由 Claude 和它一起；用户点名时由 Claude 写；审查只由 Claude 做；写文档派国模 flash。
 - **备份只留前一个版本**（诗境发布链的备份例外）。
 
 **质量边界**

@@ -168,10 +168,10 @@ const tcp = (host, port) => new Promise(resolve => {
   if (fs.existsSync(cfgToml)) {
     const top = fs.readFileSync(cfgToml, "utf8").split(/\n\[/)[0];
     const m = top.match(/^model\s*=\s*"([^"]+)"/m), e = top.match(/^model_reasoning_effort\s*=\s*"([^"]+)"/m);
-    // 用户 2026-12-26 定用 6.3 astra。mini 直连 magpie 用 pro20x/…；经 CC Switch（Air 上的代理）才带 ccs- 前缀。
-    const wants = ["pro20x/gpt-6.3-astra", "ccs-pro20x/gpt-6.3-astra"], want = wants.join(" 或 ");
+    // 派活模型只写在 config.json 的 defaultModel，换模型只改那里。mini 直连 magpie 用 pro20x/…；经 CC Switch（Air 上的代理）才带 ccs- 前缀。
+    const wants = [`pro20x/${cfg.defaultModel}`, `ccs-pro20x/${cfg.defaultModel}`], want = wants.join(" 或 ");
     if (m && wants.includes(m[1])) ok(`默认模型 ${m[1]} ${e ? e[1] : ""}`);
-    else warn(`默认模型是 ${m ? m[1] : "?"} ${e ? e[1] : ""}，规则要求 ${want}（用户 12-26 定）`, "pro20x 没有 429 时，把 config.toml 顶层 model 改成规则里的值");
+    else warn(`默认模型是 ${m ? m[1] : "?"} ${e ? e[1] : ""}，规则要求 ${want}（config.json 的 defaultModel）`, "pro20x 没有 429 时，把 config.toml 顶层 model 改成规则里的值");
   } else bad("没有 ~/.codex/config.toml");
   const threadIds = [...Object.values(threads), ...(project?.testThread ? [project.testThread] : [])];
   const daemonSock = path.join(expand(cfg.codexHome), "app-server-control", "app-server-control.sock");
